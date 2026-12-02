@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Кодування на зданий колос — Біохімія</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css?v=1">
+  <script type="module" src="./app.js?v=1"></script>
+</head>
+<body>
+  <canvas id="synth-canvas" aria-hidden="true"></canvas>
+  <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+
+  <header id="hud-topbar">
+    <div class="hud-left">
+      <span id="hud-status-dot" aria-hidden="true"></span>
+      <span id="hud-subject">Кохана Анюся</span>
+    </div>
+    <div class="hud-right">
+      <div class="hud-metric">
+        <span class="hud-metric-label">УДАЧА</span>
+        <span id="hud-luck-value">100%</span>
+      </div>
+      <div id="hud-shield">ЩИТ: 0% ЗАГРОЗ</div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="screen-start" class="screen is-active">
+      <div class="start-hero">
+        <div class="cyber-badge">КІБЕР-СИНТЕЗ • БІОХІМІЯ</div>
+        <h1 class="hero-title">Кодування на зданий колос</h1>
+        <p class="hero-subtitle">Біохімія • 16 тестів + 6 відкритих</p>
+      </div>
+
+      <div class="topics-panel">
+        <div class="topics-group">
+          <div class="topics-label">ДОЗВОЛЕНІ ТЕМИ</div>
+          <div class="topics-chips">
+            <span class="topic-chip topic-fat">Tkanka tłuszczowa</span>
+            <span class="topic-chip topic-liver">Wątroba</span>
+            <span class="topic-chip topic-ir">Insulinooporność</span>
+            <span class="topic-chip topic-diabetes">Cukrzyca</span>
+          </div>
+        </div>
+        <div class="topics-group">
+          <div class="topics-label">ФІЛЬТР ЗАГРОЗ (БЛОК)</div>
+          <div class="topics-chips">
+            <span class="topic-chip topic-chip--blocked">Miażdżyca 🚫</span>
+            <span class="topic-chip topic-chip--blocked">Serce 🚫</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hold-zone">
+        <button id="btn-start" class="hold-btn" type="button" aria-label="Старт кібер-синтезу">
+          <svg class="hold-ring" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="hold-ring-bg" cx="90" cy="90" r="80"/>
+            <circle id="start-ring-progress" class="hold-ring-progress" cx="90" cy="90" r="80"/>
+          </svg>
+          <span class="hold-btn-inner">
+            <span class="hold-btn-label">СТАРТ</span>
+            <span id="start-percent">0%</span>
+          </span>
+        </button>
+        <p id="start-btn-hint" class="hold-hint">ЗАТИСНИ ДЛЯ КІБЕР-СИНТЕЗУ</p>
+      </div>
+    </section>
+
+    <section id="screen-block" class="screen">
+      <div class="block-header">
+        <div class="block-meta">
+          <span id="block-phase-badge">ТЕСТОВІ ПИТАННЯ</span>
+          <span id="block-step-label">БЛОК 1 / 4 • ТЕСТИ</span>
+        </div>
+        <div class="block-segments" aria-hidden="true">
+          <span class="block-seg is-current" data-block="0"></span>
+          <span class="block-seg" data-block="1"></span>
+          <span class="block-seg" data-block="2"></span>
+          <span class="block-seg" data-block="3"></span>
+          <span class="block-seg" data-block="4"></span>
+          <span class="block-seg" data-block="5"></span>
+          <span class="block-seg" data-block="6"></span>
+        </div>
+      </div>
+
+      <div id="firewall-lane" aria-live="polite">
+        <div id="firewall-card"></div>
+      </div>
+
+      <ul id="slots-list"></ul>
+
+      <div class="block-charge-bar">
+        <div class="charge-track">
+          <div id="block-charge-fill"></div>
+        </div>
+        <span id="block-charge-pct">0%</span>
+      </div>
+
+      <div class="hold-zone hold-zone--compact">
+        <button id="btn-charge" class="hold-btn hold-btn--charge" type="button" aria-label="Отримати заряд">
+          <svg class="hold-ring" viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="hold-ring-bg" cx="80" cy="80" r="70"/>
+            <circle id="charge-ring-progress" class="hold-ring-progress" cx="80" cy="80" r="70"/>
+          </svg>
+          <span class="hold-btn-inner">
+            <span class="hold-btn-label">ОТРИМАТИ ЗАРЯД</span>
+          </span>
+        </button>
+        <p id="charge-btn-hint" class="hold-hint">ЗАТИСНИ ДЛЯ ВЛЬОТУ ПИТАНЬ</p>
+      </div>
+    </section>
+
+    <section id="screen-finale" class="screen">
+      <div class="finale-header">
+        <div class="cyber-badge cyber-badge--success">СИНТЕЗ УСПІШНИЙ • 100%</div>
+        <h2 class="finale-title">Кодування завершено! Біохімія здана на 5!</h2>
+      </div>
+
+      <div class="finale-stats">
+        <div class="stat-card">
+          <span class="stat-value">16/16</span>
+          <span class="stat-label">Тести</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">6/6</span>
+          <span class="stat-label">Відкриті</span>
+        </div>
+        <div class="stat-card">
+          <span id="finale-blocked" class="stat-value">11 / 0%</span>
+          <span class="stat-label">Miażdżyca / Serce</span>
+        </div>
+        <div class="stat-card stat-card--luck">
+          <span id="finale-luck" class="stat-value">9999%</span>
+          <span class="stat-label">Удача на колосі</span>
+        </div>
+      </div>
+
+      <div class="topics-chips finale-topics">
+        <span class="topic-chip topic-fat">Tkanka tłuszczowa</span>
+        <span class="topic-chip topic-liver">Wątroba</span>
+        <span class="topic-chip topic-ir">Insulinooporność</span>
+        <span class="topic-chip topic-diabetes">Cukrzyca</span>
+      </div>
+
+      <div class="finale-message-card">
+        <p class="finale-message">
+          Анюсь, усі 22 питання закодовано на ідеальне повторення! Голова світла, біохімія під контролем, а зайві теми надійно заблоковані.
+        </p>
+        <div class="bun-bonus">🥐 Булочка-бонус активована для найрозумнішої!</div>
+      </div>
+
+      <button id="btn-bonus" class="bonus-btn" type="button">
+        ОТРИМАТИ СЕКРЕТНИЙ БОНУС 🎁
+      </button>
+    </section>
+  </main>
+</body>
+</html>
