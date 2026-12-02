@@ -1,4 +1,4 @@
-import { BLOCKS, BONUS_URL } from './blocks.js';
+import { BLOCKS, BONUS_URL } from './blocks.js?v=2';
 import { createSynthCanvas } from './synth-canvas.js';
 
 const START_DURATION_MS = 1800;

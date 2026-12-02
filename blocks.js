@@ -180,7 +180,7 @@ export const BLOCKS = [
       {
         topic: 'Tkanka tłuszczowa',
         topicClass: 'topic-fat',
-        title: 'Porównaj rolę tkanki tłuszczowej trzewnej i podskórnej w rozwoju zaburzeń metabolicznych'
+        title: 'Wymień hormony tkanki tłuszczowej prozapalne i przeciwzapalne'
       },
       {
         topic: 'Wątroba',
@@ -237,9 +237,9 @@ export const BLOCKS = [
         title: 'Omów hormonalną regulację metabolizmu wątrobowego w stanie sytości i głodu (insulina vs glukagon)'
       },
       {
-        topic: 'Cukrzyca',
-        topicClass: 'topic-diabetes',
-        title: 'Wyjaśnij patogenezę cukrzycowej kwasicy ketonowej oraz równowagę kwasowo-zasadową'
+        topic: 'Obliczenia / Roztwory',
+        topicClass: 'topic-ir',
+        title: 'Ile gramów substancji wykorzystać, aby sporządzić 50 g roztworu 1-molowego?'
       }
     ],
     threats: [
