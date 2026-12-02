@@ -4,7 +4,7 @@ import { createSynthCanvas } from './synth-canvas.js';
 const START_DURATION_MS = 1800;
 const START_RING_CIRC = 2 * Math.PI * 80;
 const CHARGE_RING_CIRC = 2 * Math.PI * 70;
-const BLOCK_ADVANCE_DELAY_MS = 650;
+const BLOCK_ADVANCE_DELAY_MS = 1650;
 
 const canvasEl = document.getElementById('synth-canvas');
 const flashOverlay = document.getElementById('flash-overlay');
